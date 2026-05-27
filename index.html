@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullas Dice Roller</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="workspace" aria-labelledby="page-title">
+            <header class="topbar">
+                <a class="brand" href="#" aria-label="Abdullas Dice Roller home">
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    Abdullas Dice Roller
+                </a>
+                <button id="clear-history" class="ghost-button" type="button">Clear</button>
+            </header>
+
+            <section class="roller">
+                <div class="intro">
+                    <h1 id="page-title">Abdullas Dice Roller</h1>
+                </div>
+
+                <section class="result-card" aria-label="Dice roller">
+                    <div class="result-summary" aria-live="polite">
+                        <span class="result-label">Total</span>
+                        <strong id="total-result">--</strong>
+                    </div>
+
+                    <div id="dice-results" class="dice-results" aria-label="Individual dice results"></div>
+
+                    <form class="controls" id="roller-form">
+                        <fieldset class="control-panel">
+                            <legend>Die</legend>
+                            <div class="segmented" role="radiogroup" aria-label="Dice type">
+                                <label><input type="radio" name="diceType" value="4"><span>d4</span></label>
+                                <label><input type="radio" name="diceType" value="6" checked><span>d6</span></label>
+                                <label><input type="radio" name="diceType" value="8"><span>d8</span></label>
+                                <label><input type="radio" name="diceType" value="10"><span>d10</span></label>
+                                <label><input type="radio" name="diceType" value="12"><span>d12</span></label>
+                                <label><input type="radio" name="diceType" value="20"><span>d20</span></label>
+                                <label><input type="radio" name="diceType" value="100"><span>d100</span></label>
+                            </div>
+                        </fieldset>
+
+                        <div class="control-grid">
+                            <label class="field">
+                                <span>Count</span>
+                                <input id="dice-count" type="number" min="1" max="24" value="2">
+                            </label>
+                        </div>
+
+                        <button id="roll-btn" class="roll-button" type="submit">Roll Dice</button>
+                    </form>
+                </section>
+            </section>
+        </section>
+
+        <aside class="history-panel" aria-labelledby="history-title">
+            <div class="history-header">
+                <span>Recent</span>
+                <h2 id="history-title">Roll History</h2>
+            </div>
+            <ol id="roll-history" class="roll-history">
+                <li class="empty-history">Your rolls will appear here.</li>
+            </ol>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
